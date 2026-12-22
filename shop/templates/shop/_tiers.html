@@ -1,0 +1,2 @@
+<table class="tiers"><caption>Discount by total order weight</caption><tbody>
+{% for t in tiers %}<tr><th scope="row">{{ t.min_kg }} kg and over</th><td>{{ t.percent_off }}% off</td></tr>{% endfor %}</tbody></table>

@@ -1,0 +1,4 @@
+{% extends "shop/base.html" %}{% block title %}Trade board{% endblock %}{% block main %}<div class="wrap sec"><h1>Trade board</h1><p class="lead">Buyers post what they need. Farmers, millers and traders post what they have. Deals made here are between you and the other person, so check the rice before you pay.</p>
+<p class="btns"><a class="btn" href="{% url 'board_new' %}">Post on the board</a></p>
+<nav class="tabs" aria-label="Filter posts"><a href="?"{% if not kind %} aria-current="page"{% endif %}>All</a><a href="?kind=wanted"{% if kind == "wanted" %} aria-current="page"{% endif %}>Wanted</a><a href="?kind=offer"{% if kind == "offer" %} aria-current="page"{% endif %}>For sale</a></nav>
+{% for p in posts %}{% include "shop/_post.html" %}{% empty %}<p class="empty">No posts here yet.</p>{% endfor %}</div>{% endblock %}

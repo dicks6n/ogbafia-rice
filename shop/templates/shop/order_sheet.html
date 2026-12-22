@@ -1,0 +1,7 @@
+{% extends "shop/base.html" %}{% load rice_tags %}{% block title %}Bulk order sheet{% endblock %}{% block main %}
+<div class="wrap sec"><h1>Bulk order sheet</h1><p class="lead">Enter how many sacks you want of each rice. For lorry loads or export, <a href="{% url 'quote' %}">ask for a quote</a>.</p>
+<form method="post" data-sheet>{% csrf_token %}<div class="scroll"><table class="sheet stack"><thead><tr><th>Rice</th><th class="n">In stock</th>{% for s in sizes %}<th class="n">{{ s }} kg sacks</th>{% endfor %}</tr></thead><tbody>
+{% for row in rows %}<tr><th scope="row"><a href="{{ row.rice.get_absolute_url }}">{{ row.rice.name }}</a><small>{{ row.rice.price_per_kg|ksh }} per kg</small></th><td class="n wide">{{ row.rice.stock_kg }} kg<span class="only"> in stock</span></td>{% for p in row.packs %}<td class="n" data-l="{{ p.kg }} kg sacks"><input type="number" min="0" max="2000" inputmode="numeric" placeholder="0" name="q-{{ row.rice.pk }}-{{ p.kg }}" data-kg="{{ p.kg }}" data-price="{{ p.price }}" aria-label="{{ row.rice.name }}, {{ p.kg }} kg sacks"><small>{{ p.price|ksh }}</small></td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<div class="sticky"><p data-total aria-live="polite">No sacks entered yet</p><button class="btn">Add to cart</button></div></form>
+<div class="narrow">{% include "shop/_tiers.html" %}</div></div>{% endblock %}
+{% block js %}<script type="application/json" id="tiers">[{% for t in tiers %}[{{ t.min_kg|stringformat:"d" }},{{ t.percent_off }}]{% if not forloop.last %},{% endif %}{% endfor %}]</script>{% endblock %}

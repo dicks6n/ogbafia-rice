@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}{% load rice_tags %}{% block title %}{{ rice.name }}{% endblock %}{% block desc %}{{ rice.summary }}{% endblock %}{% block main %}
+<div class="wrap sec product"><div class="stage">{% sack rice %}</div><div>
+<h1>{{ rice.name }}</h1><p class="lead">{{ rice.summary }}</p>
+<p class="price big">{{ rice.price_per_kg|ksh }} <span>per kg</span></p>
+{% if rice.stock_kg %}<form action="{% url 'cart_add' %}" method="post" class="buy">{% csrf_token %}<input type="hidden" name="rice" value="{{ rice.pk }}">
+<fieldset><legend>Pack size</legend><div class="packs">{% for p in rice.packs %}<label><input type="radio" name="pack" value="{{ p.kg }}" required{% if not p.available %} disabled{% elif p.kg == 1 %} checked{% endif %}><span><b>{{ p.kg }} kg</b>{{ p.price|ksh }}</span></label>{% endfor %}</div></fieldset>
+<div class="qty"><div class="field"><label for="n">Packs</label><input id="n" type="number" name="quantity" value="1" min="1" max="2000" inputmode="numeric"></div><button class="btn">Add to cart</button></div></form>
+{% else %}<p class="out">Out of stock.</p>{% endif %}
+<p><a href="{% url 'quote' %}?rice={{ rice.slug }}">Ask for a bulk or export quote</a></p>
+<h2>About this rice</h2><p>{{ rice.description }}</p>
+<dl class="facts">{% if rice.also_known_as %}<dt>Also known as</dt><dd>{{ rice.also_known_as }}</dd>{% endif %}<dt>Type</dt><dd>{{ rice.get_category_display }}</dd>{% if rice.grain %}<dt>Grain</dt><dd>{{ rice.get_grain_display }}</dd>{% endif %}{% if rice.best_for %}<dt>Good for</dt><dd>{{ rice.best_for }}</dd>{% endif %}{% if rice.release_year %}<dt>Released in Kenya</dt><dd>{{ rice.release_year }}</dd>{% endif %}{% if rice.maturity %}<dt>Time to maturity</dt><dd>{{ rice.maturity }}</dd>{% endif %}{% if rice.field_yield %}<dt>Farm yield</dt><dd>{{ rice.field_yield }}</dd>{% endif %}{% if rice.source_url %}<dt>Source</dt><dd><a href="{{ rice.source_url }}" rel="noopener">{{ rice.source_name }}</a></dd>{% endif %}</dl>
+{% include "shop/_tiers.html" %}</div></div>
+{% if related %}<section class="wrap sec"><h2>Similar rice</h2><div class="grid">{% for r in related %}{% include "shop/_card.html" %}{% endfor %}</div></section>{% endif %}{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "shop/base.html" %}{% load rice_tags %}{% block title %}Kenyan rice varieties{% endblock %}{% block main %}
+<div class="wrap sec"><h1>Kenyan rice varieties</h1>
+<p class="lead">Kenya grows three broad kinds of rice. Each one suits a different kitchen and a different farm.</p>
+<div class="three"><div class="k aromatic"><h2>Aromatic</h2><p>The basmati types sold as Pishori. They yield less and cost more, and buyers choose them for the scent.</p></div><div class="k irrigated"><h2>Irrigated lowland</h2><p>Grown in flooded paddies in schemes such as Mwea. High yields make these the affordable everyday rice.</p></div><div class="k upland"><h2>Upland</h2><p>Grown on rain without flooding, including in Embu, Meru and Tharaka Nithi. NERICA and MWUR belong here.</p></div></div>
+<div class="scroll"><table><thead><tr><th>Rice</th><th>Type</th><th>Good for</th><th class="n">Per kg</th><th>Source</th></tr></thead><tbody>
+{% for r in rices %}<tr><th scope="row"><a href="{{ r.get_absolute_url }}">{{ r.name }}</a>{% if r.also_known_as %}<small>{{ r.also_known_as }}</small>{% endif %}</th><td>{{ r.get_category_display }}</td><td>{{ r.best_for }}</td><td class="n">{{ r.price_per_kg|ksh }}</td><td>{% if r.source_url %}<a href="{{ r.source_url }}" rel="noopener">{{ r.source_name }}</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

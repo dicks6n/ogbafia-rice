@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}{% load rice_tags %}{% block title %}{{ channel.title }}{% endblock %}{% block desc %}{{ channel.intro }}{% endblock %}{% block main %}
+<section class="hero plain"><div class="wrap"><h1>{{ channel.title }}</h1><p class="lead">{{ channel.intro }}</p>
+<p class="btns">{% if channel.action == "quote" %}<a class="btn" href="{% url 'quote' %}?buyer_type={{ channel.type }}">Ask for a quote</a><a class="btn alt" href="{% url 'order_sheet' %}">Order sacks now</a>{% elif channel.action == "sheet" %}<a class="btn" href="{% url 'order_sheet' %}">Fill in the order sheet</a><a class="btn alt" href="{% url 'board' %}">Open the trade board</a>{% else %}<a class="btn" href="{% url 'shop' %}">Shop rice</a><a class="btn alt" href="{% url 'register' %}?type={{ channel.type }}">Open an account</a>{% endif %}</p></div></section>
+<div class="wrap sec"><dl class="points">{% for t, d in channel.points %}<div><dt>{{ t }}</dt><dd>{{ d }}</dd></div>{% endfor %}</dl></div>
+{% if channel.planner %}<section class="green"><div class="wrap split"><div><h2>How much rice for the term?</h2><p>Enter your numbers for an estimate, then send it to us for a quote.</p></div>
+<form class="planner" action="{% url 'quote' %}" method="get" data-planner><input type="hidden" name="buyer_type" value="school"><input type="hidden" name="quantity_kg">
+<div class="field"><label for="p1">Students</label><input id="p1" type="number" min="1" value="400" inputmode="numeric"></div>
+<div class="field"><label for="p2">Rice meals a week</label><input id="p2" type="number" min="1" max="21" value="2" inputmode="numeric"></div>
+<div class="field"><label for="p3">Weeks</label><input id="p3" type="number" min="1" max="52" value="13" inputmode="numeric"></div>
+<div class="field"><label for="p4">Dry rice per plate (grams)</label><input id="p4" type="number" min="10" value="100" inputmode="numeric"></div>
+<p class="result" aria-live="polite"></p><button class="btn light">Get a quote for this</button></form></div></section>{% endif %}
+<section class="wrap sec"><h2>Rice that suits {{ channel.name|lower }}</h2><div class="grid">{% for r in rices %}{% include "shop/_card.html" %}{% endfor %}</div></section>
+<section class="wrap sec narrow">{% include "shop/_tiers.html" %}</section>{% endblock %}

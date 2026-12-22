@@ -1,0 +1,8 @@
+{% extends "shop/base.html" %}{% block title %}Shop rice{% endblock %}{% block main %}
+<div class="wrap sec"><h1>Shop rice</h1>
+<form class="filters" method="get"><div class="field"><label for="q">Search</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="Pishori, pilau, school"></div>
+<div class="field"><label for="type">Type</label><select id="type" name="type"><option value="">All types</option>{% for v, l in categories %}<option value="{{ v }}"{% if v == category %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div class="field"><label for="sort">Sort by</label><select id="sort" name="sort"><option value="">Popular first</option><option value="price"{% if sort == "price" %} selected{% endif %}>Lowest price</option><option value="-price"{% if sort == "-price" %} selected{% endif %}>Highest price</option><option value="name"{% if sort == "name" %} selected{% endif %}>Name</option></select></div>
+<button class="btn">Show rice</button></form>
+{% if rices %}<div class="grid">{% for r in rices %}{% include "shop/_card.html" %}{% endfor %}</div>
+{% else %}<p class="empty">No rice matches that search. <a href="{% url 'shop' %}">Show all rice</a>.</p>{% endif %}</div>{% endblock %}

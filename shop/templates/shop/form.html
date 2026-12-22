@@ -1,0 +1,1 @@
+{% extends "shop/base.html" %}{% block title %}{{ title }}{% endblock %}{% block main %}<div class="wrap sec narrow"><h1>{{ title }}</h1><form method="post">{% csrf_token %}{% include "shop/_form.html" %}<button class="btn">{{ submit }}</button></form></div>{% endblock %}

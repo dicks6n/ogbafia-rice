@@ -1,0 +1,13 @@
+{% extends "shop/base.html" %}{% load rice_tags %}{% block main %}
+<section class="hero"><div class="wrap"><h1>Kenyan rice, by the kilo or by the lorry</h1>
+<p class="lead">{{ count }} kinds of rice from Kenya’s paddies and rain-fed farms, for homes, schools, shops and export. We deliver to all 47 counties.</p>
+<p class="btns"><a class="btn" href="{% url 'shop' %}">Shop rice</a><a class="btn alt" href="{% url 'order_sheet' %}">Order in bulk</a></p></div>
+<div class="shelf" tabindex="0" aria-label="Popular rice">{% for r in rices %}<a href="{{ r.get_absolute_url }}">{% sack r %}<span>{{ r.name }}<b>{{ r.price_per_kg|ksh }}/kg</b></span></a>{% endfor %}</div></section>
+<section class="wrap sec"><h2>Who are you buying for?</h2><ul class="rows">
+{% for slug, c in channels.items %}<li><a href="{% url 'channel' slug %}"><strong>{{ c.name }}</strong><span>{{ c.intro }}</span></a></li>{% endfor %}</ul></section>
+<section class="green"><div class="wrap split"><div><h2>The more it weighs, the less it costs</h2><p>Mix any varieties and pack sizes. The discount comes off the whole order when you check out.</p><p><a class="btn light" href="{% url 'order_sheet' %}">Fill in the order sheet</a></p></div>{% include "shop/_tiers.html" %}</div></section>
+<section class="wrap sec split"><div><h2>Trade board</h2><p>Farmers, millers, traders and schools post what they need and what they have. Reply to a post and you can call each other directly.</p>
+<p><a class="btn alt" href="{% url 'board' %}">Open the board</a></p></div><div>{% for p in posts %}{% include "shop/_post.html" %}{% empty %}<p class="empty">No posts yet. <a href="{% url 'board_new' %}">Be the first to post</a>.</p>{% endfor %}</div></section>
+<section class="wrap sec"><h2>Delivery</h2><div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Time</th><th class="n">Fee for 10 kg</th><th class="n">Fee for 50 kg</th></tr></thead><tbody>
+{% for z in zones %}<tr><th scope="row">{{ z.name }}<small>{% for c in z.counties.all %}{{ c }}{% if not forloop.last %}, {% endif %}{% endfor %}</small></th><td class="time wide">{{ z.days }}</td><td class="n" data-l="10 kg">{{ z.fee_per_kg|times:10|add:z.base_fee|ksh }}</td><td class="n" data-l="50 kg">{{ z.fee_per_kg|times:50|add:z.base_fee|ksh }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="en-KE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Kenyan rice, delivered{% endblock %} | {{ SITE_NAME }}</title>
+<meta name="description" content="{% block desc %}Buy Kenyan rice by the kilo or the lorry: Pishori, Komboka, Sindano, NERICA and more, delivered to all 47 counties.{% endblock %}">
+<link rel="icon" href="{% static 'shop/icon.svg' %}" type="image/svg+xml">
+<link rel="preload" href="{% static 'shop/fonts/stencil.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'shop/site.css' %}"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="logo" href="{% url 'home' %}">{{ SITE_NAME }}</a>
+<details class="menu"><summary>Menu</summary>
+<nav aria-label="Main"><a href="{% url 'shop' %}">Shop rice</a><a href="{% url 'order_sheet' %}">Bulk order</a><a href="{% url 'board' %}">Trade board</a><a href="{% url 'varieties' %}">Varieties</a><a href="{% url 'track' %}">Track order</a>{% if user.is_authenticated %}<a href="{% url 'account' %}">Account</a>{% else %}<a href="{% url 'login' %}">Log in</a>{% endif %}</nav></details>
+<a class="cartlink" href="{% url 'cart' %}">Cart{% if cart.count %} <b>{{ cart.count }}</b>{% endif %}</a>
+</div></header>
+<main id="main">{% if messages %}<div class="wrap msgs" role="status">{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+{% block main %}{% endblock %}</main>
+<footer><div class="wrap foot"><div><p class="logo">{{ SITE_NAME }}</p><p>Kenyan rice for homes, schools and trade.</p>
+{% if CONTACT_PHONE %}<p><a href="tel:{{ CONTACT_PHONE }}">{{ CONTACT_PHONE }}</a></p>{% endif %}{% if CONTACT_EMAIL %}<p><a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>{% endif %}</div>
+<nav aria-label="Buyers"><a href="{% url 'channel' 'schools' %}">Schools</a><a href="{% url 'channel' 'traders' %}">Traders</a><a href="{% url 'channel' 'shops' %}">Shops</a><a href="{% url 'channel' 'kiosks' %}">Kiosks</a><a href="{% url 'channel' 'supermarkets' %}">Supermarkets</a><a href="{% url 'channel' 'exports' %}">Exports</a></nav>
+<nav aria-label="Ordering"><a href="{% url 'quote' %}">Ask for a quote</a><a href="{% url 'order_sheet' %}">Bulk order sheet</a><a href="{% url 'track' %}">Track an order</a><a href="{% url 'board' %}">Trade board</a><a href="{% url 'register' %}">Open an account</a></nav></div></footer>
+<script src="{% static 'shop/site.js' %}" defer></script>{% block js %}{% endblock %}
+</body></html>

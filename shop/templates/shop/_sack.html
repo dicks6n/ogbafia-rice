@@ -1,0 +1,11 @@
+<svg class="sack sack-{{ rice.category }}{% if rice.whole_grain %} sack-brown{% endif %}" viewBox="0 0 240 310" role="img" aria-label="{{ rice.name }} sack">
+<path class="s-body" d="M26 22 Q120 14 214 22 L221 60 Q230 160 219 288 Q120 304 21 288 Q10 160 19 60 Z"/>
+<path class="s-top" d="M26 22 Q120 14 214 22 L218 46 Q120 40 22 46 Z"/>
+<path class="s-stitch" d="M24 37 Q120 30 216 37"/>
+<path class="s-band" d="M18 74 Q120 68 222 74 Q227 145 223 210 Q120 217 17 210 Q13 145 18 74 Z"/>
+<text x="120" y="102" class="s-small">{{ rice.sack_top }}</text>
+<text x="120" y="164" class="s-main" dominant-baseline="central" font-size="{{ rice.sack_font_size }}">{{ rice.sack_main }}</text>
+<text x="120" y="244" class="s-foot">PRODUCT OF KENYA</text>
+<text x="120" y="272" class="s-kg">{{ kg }} KG</text>
+<g class="s-grain">{% for g in grains %}<ellipse cx="{{ g.x }}" cy="{{ g.y|floatformat:1 }}" rx="{{ rx }}" ry="{{ ry }}" transform="rotate({{ g.a }} {{ g.x }} {{ g.y|floatformat:1 }})"/>{% endfor %}</g>
+</svg>
