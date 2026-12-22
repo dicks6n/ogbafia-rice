@@ -70,7 +70,7 @@ class Rice(models.Model):
 
     @property
     def sack_font_size(self):
-        return min(92, int(250 / max(len(self.sack_main), 1)))
+        return min(92, int(235 / max(len(self.sack_main), 1)))
 
     @property
     def packs(self):
